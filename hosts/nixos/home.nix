@@ -7,7 +7,10 @@
     ../../common/programs/zsh.nix
   ];
 
-  home.packages = [ (pkgs.callPackage ./pkgs/yinyue.nix { }) ];
+  home.packages = [
+    (pkgs.callPackage ./pkgs/yinyue.nix { })
+    (pkgs.callPackage ./pkgs/qoder.nix { })
+  ];
 
   home.username = "purofle";
   home.homeDirectory = "/home/purofle";
