@@ -2,9 +2,11 @@
   lib,
   stdenv,
   fetchurl,
+  fetchFromGitHub,
   autoPatchelfHook,
   dpkg,
   makeShellWrapper,
+  patchelf,
   wrapGAppsHook3,
   alsa-lib,
   at-spi2-atk,
@@ -37,9 +39,34 @@
   libxscrnsaver,
   libxshmfence,
   libxtst,
+  vips,
   commandLineArgs ? "",
 }:
 
+let
+  # Qoder's prebuilt sharp is linked against libvips 8.17.3, which is ABI
+  # incompatible with the 8.18 in nixpkgs. The bundled copy also statically
+  # embeds glib and exports its GObject symbols, which clash with the glib
+  # Electron loads globally, so build 8.17.3 against the shared glib instead.
+  libvips = vips.overrideAttrs (old: {
+    version = "8.17.3";
+    src = fetchFromGitHub {
+      owner = "libvips";
+      repo = "libvips";
+      tag = "v8.17.3";
+      hash = "sha256-yxjfkb2R3JPHbz0vCG4hkW9Davoc9MUPHL9Cqc+Ik0Y=";
+      postFetch = ''
+        rm -r $out/test/test-suite/images/
+      '';
+    };
+    postPatch = (old.postPatch or "") + ''
+      # glib 2.90's g_free is a macro without outer parentheses, so the
+      # `(void) F((S))` in VIPS_FREEF no longer parses.
+      substituteInPlace libvips/include/vips/memory.h \
+        --replace-fail "(void) F((S));" "(void) (F((S)));"
+    '';
+  });
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "qoder";
   version = "0.6.1";
@@ -53,6 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
     autoPatchelfHook
     dpkg
     makeShellWrapper
+    patchelf
     wrapGAppsHook3
   ];
 
@@ -72,6 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
     libnotify
     libsecret
     libuuid
+    libvips
     libxkbcommon
     nspr
     nss
@@ -106,6 +135,12 @@ stdenv.mkDerivation (finalAttrs: {
       $out/opt/qoder/resources/app.asar.unpacked/node_modules/@napi-rs/canvas-linux-x64-musl
     # The setuid sandbox helper cannot work from the Nix store; user namespaces are used instead.
     rm $out/opt/qoder/chrome-sandbox
+
+    # Drop the bundled static-glib libvips and link sharp against the shared one.
+    sharp_libvips=$out/opt/qoder/resources/app.asar.unpacked/node_modules/@img/sharp-libvips-linux-x64/lib
+    rm "$sharp_libvips/libvips-cpp.so.8.17.3"
+    patchelf --replace-needed libvips-cpp.so.8.17.3 libvips-cpp.so.42 \
+      $out/opt/qoder/resources/app.asar.unpacked/node_modules/@img/sharp-linux-x64/lib/sharp-linux-x64.node
 
     substituteInPlace $out/share/applications/qoder.desktop \
       --replace-fail "Exec=/opt/Qoder/qoder" "Exec=qoder"
