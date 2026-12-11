@@ -17,5 +17,6 @@
     doggo
     dig
     unzip
+    hyfetch
   ];
 }
