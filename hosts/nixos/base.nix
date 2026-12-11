@@ -21,7 +21,6 @@
     overrideStrategy = "asDropin";
     text = ''
       [Service]
-      Environment=KWIN_ALLOW_VULKAN_MGPU_COPIES=0
       Environment=KWIN_DRM_DEVICES=/dev/dri/card0:/dev/dri/card1
     '';
   };
