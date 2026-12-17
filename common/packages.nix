@@ -18,5 +18,6 @@
     dig
     unzip
     hyfetch
+    smartmontools
   ];
 }
