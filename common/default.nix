@@ -21,9 +21,14 @@
       ];
       auto-optimise-store = true;
     };
-    gc = {
-      automatic = true;
-      options = "--delete-older-than 5d";
+    gc.automatic = false;
+  };
+
+  programs.nh = {
+    enable = true;
+    clean = {
+      enable = true;
+      extraArgs = "--keep 2";
     }
     // (
       if pkgs.stdenv.hostPlatform.isDarwin then

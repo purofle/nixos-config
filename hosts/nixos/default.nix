@@ -17,7 +17,7 @@
       grub = {
         enable = true;
         efiSupport = true;
-        configurationLimit = 3;
+        configurationLimit = 2;
         device = "nodev";
         useOSProber = true;
         default = "saved";
