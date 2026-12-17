@@ -20,7 +20,6 @@ in
     jetbrains.webstorm
     jetbrains.idea
     goland
-    android-studio
     virt-manager
     claude-code
   ];

@@ -28,6 +28,7 @@
     jujutsu
     codex
     scrcpy
+    android-studio
     chatgpt
     antigravity-cli
 
