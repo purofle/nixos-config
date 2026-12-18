@@ -8,7 +8,7 @@
   ];
 
   home.packages = [
-    (pkgs.callPackage ./pkgs/yinyue.nix { })
+    #(pkgs.callPackage ./pkgs/yinyue.nix { })
     (pkgs.callPackage ./pkgs/qoder.nix { })
   ];
 

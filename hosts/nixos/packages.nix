@@ -42,7 +42,7 @@ in
     wechat-uos
     osu-lazer-bin
     xmind
-    cisco-packet-tracer_9
+    #cisco-packet-tracer_9
     wpsoffice-cn
     feishu
     gnucash
