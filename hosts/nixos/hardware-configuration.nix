@@ -28,19 +28,17 @@
     "vm.swappiness" = 10;
   };
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/c99ddf0c-81d1-49c3-a284-4e2dcda5fd27";
-    fsType = "ext4";
-  };
 
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/31D1-74FD";
-    fsType = "vfat";
-    options = [
-      "fmask=0022"
-      "dmask=0022"
-    ];
-  };
+  fileSystems."/" =
+    { device = "/dev/disk/by-uuid/37d9ee1f-bede-450c-9ec1-87999341898d";
+      fsType = "ext4";
+    };
+
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/38B8-1C1A";
+      fsType = "vfat";
+      options = [ "fmask=0022" "dmask=0022" ];
+    };
 
   swapDevices = [ ];
 
