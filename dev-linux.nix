@@ -2,7 +2,7 @@
 
 let
   # Temporary override until nixpkgs provides GoLand 2026.3.
-  goland = pkgs.jetbrains.goland.overrideAttrs (oldAttrs: {
+  goland = pkgs.goland.overrideAttrs (oldAttrs: {
     version = "2026.3";
     src = pkgs.fetchurl {
       url = "https://download.jetbrains.com/go/goland-2026.3.tar.gz";
@@ -16,9 +16,9 @@ in
 {
   home.packages = with pkgs; [
     kdePackages.kleopatra
-    jetbrains.pycharm
-    jetbrains.webstorm
-    jetbrains.idea
+    pycharm
+    webstorm
+    intellij-idea
     goland
     virt-manager
     claude-code

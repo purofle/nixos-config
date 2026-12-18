@@ -33,7 +33,7 @@ in
     gparted
     usbutils
     qemu-user
-    nvtopPackages.intel
+    nvtop
     pciutils
     sbctl
     qemu
