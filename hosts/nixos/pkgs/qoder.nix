@@ -54,10 +54,7 @@ let
       owner = "libvips";
       repo = "libvips";
       tag = "v8.17.3";
-      hash = "sha256-yxjfkb2R3JPHbz0vCG4hkW9Davoc9MUPHL9Cqc+Ik0Y=";
-      postFetch = ''
-        rm -r $out/test/test-suite/images/
-      '';
+      hash = "sha256-vZ9I2g2c/hTZqWv2mRmw+iocanLyo16Nel0853EKpWI=";
     };
     postPatch = (old.postPatch or "") + ''
       # glib 2.90's g_free is a macro without outer parentheses, so the
