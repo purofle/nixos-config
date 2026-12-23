@@ -1,6 +1,26 @@
 { pkgs, ... }:
 
 let
+  nvtop4 = pkgs.nvtop.overrideAttrs (finalAttrs: _: {
+    version = "4.0.0";
+    src = pkgs.fetchFromGitHub {
+      owner = "Syllo";
+      repo = "nvtop";
+      tag = finalAttrs.version;
+      hash = "sha256-koqEtzkB5D12q9q856atvtljEvLE47eAT+2Eq+fRdzQ=";
+    };
+    # Drop the 3.4.0 Darwin test patch.
+    patches = [ ];
+    # Keep fortified readlink from bypassing the Intel test mock.
+    postPatch = ''
+      sed -i '1i#ifdef readlink\n#undef _FORTIFY_SOURCE\n#endif' src/extract_gpuinfo_intel_xe.c
+    '';
+    # GPU tests load libdrm dynamically before postFixup sets the runpath.
+    preCheck = ''
+      export LD_LIBRARY_PATH=${pkgs.lib.makeLibraryPath [ pkgs.libdrm ]}
+    '';
+  });
+
   drawy = pkgs.drawy.overrideAttrs (
     finalAttrs: oldAttrs: {
       version = "1.1.0";
@@ -33,7 +53,7 @@ in
     gparted
     usbutils
     qemu-user
-    nvtop
+    nvtop4
     pciutils
     sbctl
     qemu
