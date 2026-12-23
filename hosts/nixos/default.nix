@@ -21,6 +21,20 @@
         device = "nodev";
         useOSProber = true;
         default = "saved";
+        # SREP 76f1fd7997 (EDK II 202205). Menu patterns are specific to R6CN27WW.
+        extraFiles = {
+          "EFI/SREP/SREP.efi" = ./srep/SREP.efi;
+          "SREP_Config.cfg" = ./srep/SREP_Config.cfg;
+        };
+        extraEntries = ''
+          if [ "$grub_platform" = efi ]; then
+            menuentry "SREP - BIOS menus (R6CN27WW)" --id srep-r6cn27ww {
+              insmod chain
+              search --no-floppy --fs-uuid --set=root 38B8-1C1A
+              chainloader /EFI/SREP/SREP.efi
+            }
+          fi
+        '';
       };
       efi = {
         canTouchEfiVariables = true;
